@@ -108,7 +108,7 @@ export default function Projects() {
             Selected work
           </h2>
           <p className="text-ink-soft mt-3">
-            Three systems I designed and built, shown in motion.
+            Four systems I designed and built, shown in motion.
           </p>
         </motion.div>
 
