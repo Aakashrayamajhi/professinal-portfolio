@@ -38,7 +38,8 @@ function ProjectCard({ project, index }) {
             muted
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
+            poster=""
             onLoadedData={(event) => event.currentTarget.play().catch(() => {})}
             onEnded={(event) => {
               const video = event.currentTarget;
@@ -48,6 +49,18 @@ function ProjectCard({ project, index }) {
             onError={() => setVideoError(true)}
             className="absolute inset-0 w-full h-full object-cover"
           />
+        )}
+
+        {videoError && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center text-ink-soft/60">
+            <p className="text-xs font-mono text-center px-4">Video unavailable</p>
+            <button
+              onClick={() => setVideoError(false)}
+              className="mt-2 text-xs underline hover:text-ink-soft transition-colors"
+            >
+              Retry
+            </button>
+          </div>
         )}
       </div>
 
