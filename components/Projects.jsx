@@ -63,12 +63,14 @@ function ProjectCard({ project, index }) {
       transition={{ duration: 0.6, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
       className={`group rounded-2xl border border-cream-line bg-cream-soft/40 overflow-hidden transition-all duration-300 ${toneBorder} ${toneShadow}`}
     >
-      <div className="relative aspect-video overflow-hidden">
-        <div className={`absolute inset-0 flex items-center justify-center ${toneBg}`}>
-          <span className="font-display text-4xl sm:text-5xl text-cream/25 tracking-tight">
-            {project.name}
-          </span>
-        </div>
+      <div className="relative aspect-video overflow-hidden bg-black">
+        {(!project.video || videoError) && (
+          <div className={`absolute inset-0 flex items-center justify-center ${toneBg}`}>
+            <span className="font-display text-4xl sm:text-5xl text-cream/25 tracking-tight">
+              {project.name}
+            </span>
+          </div>
+        )}
 
         {project.video && !videoError && (
           <video
@@ -80,7 +82,7 @@ function ProjectCard({ project, index }) {
             playsInline
             preload={isNearViewport ? "auto" : "none"}
             onError={() => setVideoError(true)}
-            className="absolute inset-0 w-full h-full object-cover"
+            className="absolute inset-0 w-full h-full object-contain"
           />
         )}
 
