@@ -38,6 +38,7 @@ Project cards play a short video on hover (and on tap on mobile). Drop your clip
 - `public/videos/e-mistiri.mp4`
 - `public/videos/tracemark.mp4`
 - `public/videos/mail-manager.mp4`
+- `public/videos/resturant-os.mp4`
 
 Until a file exists, the card gracefully falls back to a solid color panel — nothing breaks. Keep clips short (10–20s) and a few MB or less for fast loading.
 
