@@ -32,15 +32,14 @@ All resume content lives in one place: `lib/data.js`. Edit that file to update y
 
 ## Adding project preview videos
 
-Project cards play a short video on hover (and on tap on mobile). Drop your clips here, named exactly as referenced in `lib/data.js`:
+Project cards autoplay muted video previews in a loop while visible, and pause them when scrolled away. Keep compact preview clips under `public/videos/previews/`, named to match `lib/data.js`:
 
-- `public/videos/skysearch.mp4`
-- `public/videos/e-mistiri.mp4`
-- `public/videos/tracemark.mp4`
-- `public/videos/mail-manager.mp4`
-- `public/videos/resturant-os.mp4`
+- `public/videos/previews/skysearch.mp4`
+- `public/videos/previews/tracemark.mp4`
+- `public/videos/previews/mail-manager.mp4`
+- `public/videos/previews/restaurant-os.mp4`
 
-Until a file exists, the card gracefully falls back to a solid color panel — nothing breaks. Keep clips short (10–20s) and a few MB or less for fast loading.
+Until a preview exists, the card gracefully falls back to a solid color panel — nothing breaks. Keep clips short (10–20s) and a few MB or less for fast loading.
 
 ## Adding your résumé
 

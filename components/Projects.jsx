@@ -1,11 +1,40 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { projects } from "@/lib/data";
 
 function ProjectCard({ project, index }) {
   const [videoError, setVideoError] = useState(false);
+  const [isNearViewport, setIsNearViewport] = useState(false);
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsNearViewport(entry.isIntersecting),
+      { rootMargin: "80px 0px" },
+    );
+    observer.observe(video);
+
+    return () => observer.disconnect();
+  }, [videoError]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (!isNearViewport) {
+      video.pause();
+      return;
+    }
+
+    video.play().catch((error) => {
+      if (error.name !== "AbortError") setVideoError(true);
+    });
+  }, [isNearViewport, videoError]);
 
   const isRed = project.tone === "red";
   const toneBorder = isRed ? "hover:border-red/40" : "hover:border-navy/40";
@@ -33,19 +62,13 @@ function ProjectCard({ project, index }) {
 
         {!videoError && (
           <video
+            ref={videoRef}
             src={project.video}
-            autoPlay
+            autoPlay={isNearViewport}
             muted
             loop
             playsInline
-            preload="metadata"
-            poster=""
-            onLoadedData={(event) => event.currentTarget.play().catch(() => {})}
-            onEnded={(event) => {
-              const video = event.currentTarget;
-              video.currentTime = 0;
-              video.play().catch(() => {});
-            }}
+            preload={isNearViewport ? "auto" : "none"}
             onError={() => setVideoError(true)}
             className="absolute inset-0 w-full h-full object-cover"
           />
