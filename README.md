@@ -32,7 +32,7 @@ All resume content lives in one place: `lib/data.js`. Edit that file to update y
 
 ## Adding project preview videos
 
-Project cards autoplay muted video previews in a loop while visible, and pause them when scrolled away. Keep compact preview clips under `public/videos/previews/`, named to match `lib/data.js`:
+Project cards autoplay muted video previews in a loop while visible, and pause them when scrolled away or when the tab is backgrounded. Keep compact preview clips under `public/videos/previews/`, named to match `lib/data.js`:
 
 - `public/videos/previews/skysearch.mp4`
 - `public/videos/previews/tracemark.mp4`

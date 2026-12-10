@@ -26,14 +26,24 @@ function ProjectCard({ project, index }) {
     const video = videoRef.current;
     if (!video) return;
 
-    if (!isNearViewport) {
-      video.pause();
-      return;
-    }
+    const syncPlayback = () => {
+      if (!isNearViewport || document.visibilityState !== "visible") {
+        video.pause();
+        return;
+      }
 
-    video.play().catch((error) => {
-      if (error.name !== "AbortError") setVideoError(true);
-    });
+      video.play().catch((error) => {
+        if (error.name !== "AbortError") setVideoError(true);
+      });
+    };
+
+    syncPlayback();
+    document.addEventListener("visibilitychange", syncPlayback);
+    window.addEventListener("focus", syncPlayback);
+    return () => {
+      document.removeEventListener("visibilitychange", syncPlayback);
+      window.removeEventListener("focus", syncPlayback);
+    };
   }, [isNearViewport, videoError]);
 
   const isRed = project.tone === "red";

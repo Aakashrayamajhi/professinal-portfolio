@@ -7,7 +7,8 @@ match `lib/data.js`:
 - restaurant-os.mp4
 
 Keep clips short (10-20s) and a few MB or less for fast loading. Project cards
-autoplay muted in a loop while visible, and pause when out of view.
+autoplay muted in a loop while visible, and pause when out of view or when the
+tab is backgrounded.
 Until a file exists at a given path, that project card gracefully falls back to a
 solid color panel with the project name instead of a broken video.
 The original, full-length clips can remain in this folder. Git LFS previews are
