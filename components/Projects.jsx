@@ -70,7 +70,7 @@ function ProjectCard({ project, index }) {
           </span>
         </div>
 
-        {!videoError && (
+        {project.video && !videoError && (
           <video
             ref={videoRef}
             src={project.video}
@@ -84,7 +84,7 @@ function ProjectCard({ project, index }) {
           />
         )}
 
-        {videoError && (
+        {project.video && videoError && (
           <div className="absolute inset-0 flex flex-col items-center justify-center text-ink-soft/60">
             <p className="text-xs font-mono text-center px-4">Video unavailable</p>
             <button

@@ -11,6 +11,5 @@ autoplay muted in a loop while visible, and pause when out of view or when the
 tab is backgrounded.
 Until a file exists at a given path, that project card gracefully falls back to a
 solid color panel with the project name instead of a broken video.
-The original, full-length clips can remain in this folder. Git LFS previews are
-served through GitHub's media CDN because Vercel deploys LFS pointer files
-rather than the video contents.
+The original, full-length clips can remain in this folder. Keep the compact
+previews out of Git LFS so Vercel serves the actual MP4 files directly.
